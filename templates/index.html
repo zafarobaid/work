@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Weather App</title>
+    <style>
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            display: flex; justify-content: center; align-items: center; 
+            height: 100vh; background-color: #f0f2f5; margin: 0; 
+        }
+        .card { 
+            background: white; padding: 2.5rem; border-radius: 12px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); text-align: center; 
+            max-width: 400px; width: 100%; 
+        }
+        input[type="text"] { 
+            padding: 0.75rem; font-size: 1rem; margin-bottom: 1rem; 
+            width: 100%; box-sizing: border-box; border: 1px solid #ccc; border-radius: 6px;
+        }
+        button { 
+            padding: 0.75rem 1.5rem; font-size: 1rem; font-weight: bold;
+            background-color: #1a73e8; color: white; border: none; 
+            border-radius: 6px; cursor: pointer; width: 100%;
+            transition: background-color 0.2s;
+        }
+        button:hover { background-color: #1557b0; }
+        .result { 
+            margin-top: 2rem; padding: 1.5rem; background-color: #e8f0fe; 
+            border-radius: 8px; color: #1a73e8;
+        }
+        .result h3 { margin-top: 0; margin-bottom: 1rem; color: #202124; }
+        .result p { margin: 0.5rem 0; color: #5f6368; }
+        .result .temp { font-size: 2rem; font-weight: bold; color: #1a73e8; margin: 1rem 0; }
+        .error { color: #d93025; margin-top: 1rem; padding: 1rem; background-color: #fce8e6; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Weather Lookup</h1>
+        <form method="POST">
+            <input type="text" name="zipcode" placeholder="Enter US ZIP Code (e.g. 90210)" required pattern="[0-9]{5}">
+            <button type="submit">Get Weather</button>
+        </form>
+        
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+        
+        {% if weather %}
+            <div class="result">
+                <h3>{{ weather.city }}, {{ weather.state }}</h3>
+                <div style="font-size: 4.5rem; margin: 0.5rem 0;">{{ weather.icon }}</div>
+                <div class="temp">{{ weather.temp }} °F</div>
+                <p style="font-size: 1.1rem; font-weight: bold; color: #1a73e8;">{{ weather.condition }}</p>
+                <p>Windspeed: {{ weather.windspeed }} km/h</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
